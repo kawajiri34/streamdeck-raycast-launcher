@@ -1,0 +1,43 @@
+{
+	"Name": "Deeplink Launcher for Raycast",
+	"Version": "0.1.0.0",
+	"Author": "Takayuki Kawajiri",
+	"Actions": [
+		{
+			"Name": "Counter",
+			"UUID": "io.github.kawajiri34.raycast-launcher.increment",
+			"Icon": "imgs/actions/counter/icon",
+			"Tooltip": "Displays a count, which increments by one on press.",
+			"PropertyInspectorPath": "ui/increment-counter.html",
+			"Controllers": [
+				"Keypad"
+			],
+			"States": [
+				{
+					"Image": "imgs/actions/counter/key",
+					"TitleAlignment": "middle"
+				}
+			]
+		}
+	],
+	"Category": "Deeplink Launcher for Raycast",
+	"CategoryIcon": "imgs/plugin/category-icon",
+	"CodePath": "bin/plugin.js",
+	"Description": "Run Raycast commands from Stream Deck via official deeplinks",
+	"Icon": "imgs/plugin/marketplace",
+	"SDKVersion": 3,
+	"Software": {
+		"MinimumVersion": "7.1"
+	},
+	"OS": [
+		{
+			"Platform": "mac",
+			"MinimumVersion": "12"
+		}
+	],
+	"Nodejs": {
+		"Version": "24",
+		"Debug": "enabled"
+	},
+	"UUID": "io.github.kawajiri34.raycast-launcher"
+}
