@@ -16,9 +16,17 @@
   - `context`：URL エンコードした JSON オブジェクト
   - `fallbackText`：検索バーに入れる文字列
 - その他（v2 マニュアル）：`raycast://focus/start|toggle|complete`、`raycast://customWindowManagementCommand?...`
-- v1 のページにだけ載っている形式：`raycast://script-commands/<slug>`、`raycast://ai-commands/<slug>`、`raycast://confetti`。v2 で動くかは要検証。
+- v1 のページにだけ載っている形式：`raycast://script-commands/<slug>`、`raycast://ai-commands/<slug>`、`raycast://confetti`
 - シェルからは `open -g <deeplink>`（`-g` で Raycast にフォーカスを奪わせない。Window Management で必要）
-- **確認ダイアログ**：deeplink で起動すると Raycast が実行確認を出す。v1 では「Always Open Command」でコマンドごとに省略できた。v2 での挙動と一括で無効化する方法は未確認。
+
+### v2 での検証結果（2026-12-12、Raycast 2.14 / Stream Deck 8.0、issue #6）
+
+- **確認ダイアログ**：コマンドごとに初回のみ表示。「常に許可」を選ぶと以後そのコマンドは確認なしで実行される（v1 の「Always Open Command」相当は健在）
+- **`launchType=background`**：`open -g` との組み合わせで、フォーカスを奪わずに Window Management（left-half）が動作
+- **`raycast://confetti`**（v1 形式）：v2 でも動作
+- **存在しない deeplink**（`raycast://script-commands/<偽slug>` で確認）：Raycast は無反応で、エラー表示なし。**`open` は終了コード 0 で成功する**ため、プラグインからは成功と区別できない。キーの ✓ 表示は「macOS が Raycast に渡した」ことしか意味しない（README に注意を書く）
+- left-half を連打するとウィンドウ幅が 1/2 → 2/3 → 1/3 と循環する（Raycast の標準挙動）
+- 未検証：実在スラッグでの `script-commands`、`ai-commands`（環境なし）、`arguments` の JSON 受け渡し（引数を取るコマンドが手元に未特定）
 - インストール済みコマンドを外部から列挙する公式手段は見つかっていない。
 
 ## Stream Deck プラグイン
