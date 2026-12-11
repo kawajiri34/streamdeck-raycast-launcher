@@ -1,0 +1,31 @@
+<!doctype html>
+<html>
+	<head lang="en">
+		<title>Run Raycast Command Settings</title>
+		<meta charset="utf-8" />
+		<script src="https://sdpi-components.dev/releases/v4/sdpi-components.js"></script>
+	</head>
+
+	<body>
+		<sdpi-item label="Deeplink">
+			<sdpi-textfield
+				setting="deeplink"
+				placeholder="raycast://extensions/raycast/window-management/left-half"
+				required
+				pattern="^raycast://.+"
+			></sdpi-textfield>
+		</sdpi-item>
+		<sdpi-item label="Launch Type">
+			<sdpi-select setting="launchType" default="userInitiated">
+				<option value="userInitiated">User initiated (default)</option>
+				<option value="background">Background (keeps focus)</option>
+			</sdpi-select>
+		</sdpi-item>
+		<sdpi-item label="Arguments (JSON)">
+			<sdpi-textarea setting="arguments" placeholder='{"name": "value"}'></sdpi-textarea>
+		</sdpi-item>
+		<sdpi-item label="Fallback Text">
+			<sdpi-textfield setting="fallbackText"></sdpi-textfield>
+		</sdpi-item>
+	</body>
+</html>

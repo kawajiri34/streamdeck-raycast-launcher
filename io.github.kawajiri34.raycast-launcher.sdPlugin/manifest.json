@@ -4,17 +4,17 @@
 	"Author": "Takayuki Kawajiri",
 	"Actions": [
 		{
-			"Name": "Counter",
-			"UUID": "io.github.kawajiri34.raycast-launcher.increment",
-			"Icon": "imgs/actions/counter/icon",
-			"Tooltip": "Displays a count, which increments by one on press.",
-			"PropertyInspectorPath": "ui/increment-counter.html",
+			"Name": "Run Raycast Command",
+			"UUID": "io.github.kawajiri34.raycast-launcher.run",
+			"Icon": "imgs/actions/run/icon",
+			"Tooltip": "Runs a Raycast command via its official deeplink.",
+			"PropertyInspectorPath": "ui/run-deeplink.html",
 			"Controllers": [
 				"Keypad"
 			],
 			"States": [
 				{
-					"Image": "imgs/actions/counter/key",
+					"Image": "imgs/actions/run/key",
 					"TitleAlignment": "middle"
 				}
 			]
