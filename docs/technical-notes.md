@@ -63,3 +63,9 @@
 - Raycast Connect（無料・Mac・ChekTek 作）
 - Raycast Windows Control（有料・Windows）
 - Raycast Shortcut Profile（有料・deeplink を使ったプロファイル集）
+
+## Window Management スラッグの検証結果（2026-12-12、issue #11）
+
+- deeplink スラッグはコマンド表示名のケバブケースで、#11 で追加した 20 個すべて実機で動作確認済み。
+  - マニュアル未掲載の `almost-maximize`、表示名が "Move to Previous/Next Display" の `previous-display` / `next-display` もこの規則どおりだった。
+- 今後のプリセット追加は `WINDOW_MANAGEMENT_COMMANDS`（src/actions/run-deeplink.ts）への 1 行追加 + manifest + アイコン（scripts/render-icons.ts にグリフ追加）で済む。
