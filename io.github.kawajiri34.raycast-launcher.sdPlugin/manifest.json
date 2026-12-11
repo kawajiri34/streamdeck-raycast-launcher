@@ -487,7 +487,7 @@
 	"Category": "Deeplink Launcher for Raycast",
 	"CategoryIcon": "imgs/plugin/category-icon",
 	"CodePath": "bin/plugin.js",
-	"Description": "Run Raycast commands from Stream Deck via official deeplinks",
+	"Description": "Run Raycast commands from Stream Deck via official deeplinks. Unofficial; not affiliated with Raycast.",
 	"Icon": "imgs/plugin/marketplace",
 	"SDKVersion": 3,
 	"Software": {
