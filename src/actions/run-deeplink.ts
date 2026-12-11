@@ -1,4 +1,10 @@
-import streamDeck, { action, KeyDownEvent, SingletonAction } from "@elgato/streamdeck";
+import streamDeck, {
+	action,
+	DidReceiveSettingsEvent,
+	KeyDownEvent,
+	PropertyInspectorDidAppearEvent,
+	SingletonAction,
+} from "@elgato/streamdeck";
 import { execFile } from "node:child_process";
 
 /**
@@ -16,7 +22,16 @@ type RunDeeplinkSettings = {
  */
 @action({ UUID: "io.github.kawajiri34.raycast-launcher.run" })
 export class RunDeeplink extends SingletonAction<RunDeeplinkSettings> {
+	override onPropertyInspectorDidAppear(ev: PropertyInspectorDidAppearEvent<RunDeeplinkSettings>): void {
+		streamDeck.logger.debug(`Property inspector appeared for ${ev.action.id}`);
+	}
+
+	override onDidReceiveSettings(ev: DidReceiveSettingsEvent<RunDeeplinkSettings>): void {
+		streamDeck.logger.debug(`Settings received: ${JSON.stringify(ev.payload.settings)}`);
+	}
+
 	override async onKeyDown(ev: KeyDownEvent<RunDeeplinkSettings>): Promise<void> {
+		streamDeck.logger.debug(`Settings at keyDown: ${JSON.stringify(ev.payload.settings)}`);
 		try {
 			const url = buildUrl(ev.payload.settings);
 			streamDeck.logger.debug(`Opening deeplink: ${url}`);
