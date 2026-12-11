@@ -18,6 +18,150 @@
 					"TitleAlignment": "middle"
 				}
 			]
+		},
+		{
+			"Name": "Left Half",
+			"UUID": "io.github.kawajiri34.raycast-launcher.left-half",
+			"Icon": "imgs/actions/run/icon",
+			"Tooltip": "Resizes the frontmost window to the left half (Raycast Window Management).",
+			"PropertyInspectorPath": "ui/run-deeplink.html",
+			"Controllers": [
+				"Keypad"
+			],
+			"States": [
+				{
+					"Image": "imgs/actions/run/key",
+					"TitleAlignment": "middle"
+				}
+			]
+		},
+		{
+			"Name": "Right Half",
+			"UUID": "io.github.kawajiri34.raycast-launcher.right-half",
+			"Icon": "imgs/actions/run/icon",
+			"Tooltip": "Resizes the frontmost window to the right half (Raycast Window Management).",
+			"PropertyInspectorPath": "ui/run-deeplink.html",
+			"Controllers": [
+				"Keypad"
+			],
+			"States": [
+				{
+					"Image": "imgs/actions/run/key",
+					"TitleAlignment": "middle"
+				}
+			]
+		},
+		{
+			"Name": "Top Half",
+			"UUID": "io.github.kawajiri34.raycast-launcher.top-half",
+			"Icon": "imgs/actions/run/icon",
+			"Tooltip": "Resizes the frontmost window to the top half (Raycast Window Management).",
+			"PropertyInspectorPath": "ui/run-deeplink.html",
+			"Controllers": [
+				"Keypad"
+			],
+			"States": [
+				{
+					"Image": "imgs/actions/run/key",
+					"TitleAlignment": "middle"
+				}
+			]
+		},
+		{
+			"Name": "Bottom Half",
+			"UUID": "io.github.kawajiri34.raycast-launcher.bottom-half",
+			"Icon": "imgs/actions/run/icon",
+			"Tooltip": "Resizes the frontmost window to the bottom half (Raycast Window Management).",
+			"PropertyInspectorPath": "ui/run-deeplink.html",
+			"Controllers": [
+				"Keypad"
+			],
+			"States": [
+				{
+					"Image": "imgs/actions/run/key",
+					"TitleAlignment": "middle"
+				}
+			]
+		},
+		{
+			"Name": "Maximize",
+			"UUID": "io.github.kawajiri34.raycast-launcher.maximize",
+			"Icon": "imgs/actions/run/icon",
+			"Tooltip": "Maximizes the frontmost window (Raycast Window Management).",
+			"PropertyInspectorPath": "ui/run-deeplink.html",
+			"Controllers": [
+				"Keypad"
+			],
+			"States": [
+				{
+					"Image": "imgs/actions/run/key",
+					"TitleAlignment": "middle"
+				}
+			]
+		},
+		{
+			"Name": "Center",
+			"UUID": "io.github.kawajiri34.raycast-launcher.center",
+			"Icon": "imgs/actions/run/icon",
+			"Tooltip": "Centers the frontmost window (Raycast Window Management).",
+			"PropertyInspectorPath": "ui/run-deeplink.html",
+			"Controllers": [
+				"Keypad"
+			],
+			"States": [
+				{
+					"Image": "imgs/actions/run/key",
+					"TitleAlignment": "middle"
+				}
+			]
+		},
+		{
+			"Name": "Restore",
+			"UUID": "io.github.kawajiri34.raycast-launcher.restore",
+			"Icon": "imgs/actions/run/icon",
+			"Tooltip": "Restores the frontmost window to its previous size (Raycast Window Management).",
+			"PropertyInspectorPath": "ui/run-deeplink.html",
+			"Controllers": [
+				"Keypad"
+			],
+			"States": [
+				{
+					"Image": "imgs/actions/run/key",
+					"TitleAlignment": "middle"
+				}
+			]
+		},
+		{
+			"Name": "Clipboard History",
+			"UUID": "io.github.kawajiri34.raycast-launcher.clipboard-history",
+			"Icon": "imgs/actions/run/icon",
+			"Tooltip": "Opens Raycast Clipboard History.",
+			"PropertyInspectorPath": "ui/run-deeplink.html",
+			"Controllers": [
+				"Keypad"
+			],
+			"States": [
+				{
+					"Image": "imgs/actions/run/key",
+					"TitleAlignment": "middle"
+				}
+			]
+		},
+		{
+			"Name": "Confetti",
+			"UUID": "io.github.kawajiri34.raycast-launcher.confetti",
+			"Icon": "imgs/actions/run/icon",
+			"Tooltip": "Celebrates with Raycast confetti.",
+			"PropertyInspectorPath": "ui/run-deeplink.html",
+			"Controllers": [
+				"Keypad"
+			],
+			"States": [
+				{
+					"Image": "imgs/actions/run/key",
+					"TitleAlignment": "middle"
+				}
+			]
 		}
 	],
 	"Category": "Deeplink Launcher for Raycast",

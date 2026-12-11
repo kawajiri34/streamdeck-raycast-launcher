@@ -1,9 +1,11 @@
 import streamDeck from "@elgato/streamdeck";
 
-import { RunDeeplink } from "./actions/run-deeplink";
+import { allActions } from "./actions/run-deeplink";
 
 streamDeck.logger.setLevel("debug");
 
-streamDeck.actions.registerAction(new RunDeeplink());
+for (const action of allActions) {
+	streamDeck.actions.registerAction(action);
+}
 
 streamDeck.connect();

@@ -4,11 +4,12 @@ import streamDeck, {
 	KeyDownEvent,
 	PropertyInspectorDidAppearEvent,
 	SingletonAction,
+	WillAppearEvent,
 } from "@elgato/streamdeck";
 import { execFile } from "node:child_process";
 
 /**
- * Settings for {@link RunDeeplink}, written by the property inspector.
+ * Settings for the deeplink actions, written by the property inspector.
  */
 type RunDeeplinkSettings = {
 	deeplink?: string;
@@ -17,11 +18,24 @@ type RunDeeplinkSettings = {
 	fallbackText?: string;
 };
 
+type Preset = Required<Pick<RunDeeplinkSettings, "deeplink" | "launchType">>;
+
 /**
- * Runs a Raycast command via its official deeplink when the key is pressed.
+ * Shared behavior: runs the configured Raycast deeplink on key press. Preset
+ * subclasses fill their deeplink into the settings when the action is first
+ * placed, so the user can still inspect and change it afterwards.
  */
-@action({ UUID: "io.github.kawajiri34.raycast-launcher.run" })
-export class RunDeeplink extends SingletonAction<RunDeeplinkSettings> {
+abstract class DeeplinkActionBase extends SingletonAction<RunDeeplinkSettings> {
+	constructor(protected readonly preset?: Preset) {
+		super();
+	}
+
+	override async onWillAppear(ev: WillAppearEvent<RunDeeplinkSettings>): Promise<void> {
+		if (this.preset && !ev.payload.settings.deeplink) {
+			await ev.action.setSettings({ ...ev.payload.settings, ...this.preset });
+		}
+	}
+
 	override onPropertyInspectorDidAppear(ev: PropertyInspectorDidAppearEvent<RunDeeplinkSettings>): void {
 		streamDeck.logger.debug(`Property inspector appeared for ${ev.action.id}`);
 	}
@@ -43,6 +57,93 @@ export class RunDeeplink extends SingletonAction<RunDeeplinkSettings> {
 		}
 	}
 }
+
+const windowManagement = (command: string): Preset => ({
+	deeplink: `raycast://extensions/raycast/window-management/${command}`,
+	launchType: "background",
+});
+
+@action({ UUID: "io.github.kawajiri34.raycast-launcher.run" })
+export class RunDeeplink extends DeeplinkActionBase {}
+
+@action({ UUID: "io.github.kawajiri34.raycast-launcher.left-half" })
+export class LeftHalf extends DeeplinkActionBase {
+	constructor() {
+		super(windowManagement("left-half"));
+	}
+}
+
+@action({ UUID: "io.github.kawajiri34.raycast-launcher.right-half" })
+export class RightHalf extends DeeplinkActionBase {
+	constructor() {
+		super(windowManagement("right-half"));
+	}
+}
+
+@action({ UUID: "io.github.kawajiri34.raycast-launcher.top-half" })
+export class TopHalf extends DeeplinkActionBase {
+	constructor() {
+		super(windowManagement("top-half"));
+	}
+}
+
+@action({ UUID: "io.github.kawajiri34.raycast-launcher.bottom-half" })
+export class BottomHalf extends DeeplinkActionBase {
+	constructor() {
+		super(windowManagement("bottom-half"));
+	}
+}
+
+@action({ UUID: "io.github.kawajiri34.raycast-launcher.maximize" })
+export class Maximize extends DeeplinkActionBase {
+	constructor() {
+		super(windowManagement("maximize"));
+	}
+}
+
+@action({ UUID: "io.github.kawajiri34.raycast-launcher.center" })
+export class Center extends DeeplinkActionBase {
+	constructor() {
+		super(windowManagement("center"));
+	}
+}
+
+@action({ UUID: "io.github.kawajiri34.raycast-launcher.restore" })
+export class Restore extends DeeplinkActionBase {
+	constructor() {
+		super(windowManagement("restore"));
+	}
+}
+
+@action({ UUID: "io.github.kawajiri34.raycast-launcher.clipboard-history" })
+export class ClipboardHistory extends DeeplinkActionBase {
+	constructor() {
+		super({
+			deeplink: "raycast://extensions/raycast/clipboard-history/clipboard-history",
+			launchType: "userInitiated",
+		});
+	}
+}
+
+@action({ UUID: "io.github.kawajiri34.raycast-launcher.confetti" })
+export class Confetti extends DeeplinkActionBase {
+	constructor() {
+		super({ deeplink: "raycast://confetti", launchType: "userInitiated" });
+	}
+}
+
+export const allActions = [
+	new RunDeeplink(),
+	new LeftHalf(),
+	new RightHalf(),
+	new TopHalf(),
+	new BottomHalf(),
+	new Maximize(),
+	new Center(),
+	new Restore(),
+	new ClipboardHistory(),
+	new Confetti(),
+];
 
 /**
  * Builds the deeplink URL to open from the action's settings.
