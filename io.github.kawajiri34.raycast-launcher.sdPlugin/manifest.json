@@ -84,6 +84,150 @@
 			]
 		},
 		{
+			"Name": "First Third",
+			"UUID": "io.github.kawajiri34.raycast-launcher.first-third",
+			"Icon": "imgs/actions/first-third/icon",
+			"Tooltip": "Resizes the frontmost window to the first third (Raycast Window Management).",
+			"PropertyInspectorPath": "ui/run-deeplink.html",
+			"Controllers": [
+				"Keypad"
+			],
+			"States": [
+				{
+					"Image": "imgs/actions/first-third/key",
+					"TitleAlignment": "middle"
+				}
+			]
+		},
+		{
+			"Name": "Center Third",
+			"UUID": "io.github.kawajiri34.raycast-launcher.center-third",
+			"Icon": "imgs/actions/center-third/icon",
+			"Tooltip": "Resizes the frontmost window to the center third (Raycast Window Management).",
+			"PropertyInspectorPath": "ui/run-deeplink.html",
+			"Controllers": [
+				"Keypad"
+			],
+			"States": [
+				{
+					"Image": "imgs/actions/center-third/key",
+					"TitleAlignment": "middle"
+				}
+			]
+		},
+		{
+			"Name": "Last Third",
+			"UUID": "io.github.kawajiri34.raycast-launcher.last-third",
+			"Icon": "imgs/actions/last-third/icon",
+			"Tooltip": "Resizes the frontmost window to the last third (Raycast Window Management).",
+			"PropertyInspectorPath": "ui/run-deeplink.html",
+			"Controllers": [
+				"Keypad"
+			],
+			"States": [
+				{
+					"Image": "imgs/actions/last-third/key",
+					"TitleAlignment": "middle"
+				}
+			]
+		},
+		{
+			"Name": "First Two Thirds",
+			"UUID": "io.github.kawajiri34.raycast-launcher.first-two-thirds",
+			"Icon": "imgs/actions/first-two-thirds/icon",
+			"Tooltip": "Resizes the frontmost window to the first two thirds (Raycast Window Management).",
+			"PropertyInspectorPath": "ui/run-deeplink.html",
+			"Controllers": [
+				"Keypad"
+			],
+			"States": [
+				{
+					"Image": "imgs/actions/first-two-thirds/key",
+					"TitleAlignment": "middle"
+				}
+			]
+		},
+		{
+			"Name": "Last Two Thirds",
+			"UUID": "io.github.kawajiri34.raycast-launcher.last-two-thirds",
+			"Icon": "imgs/actions/last-two-thirds/icon",
+			"Tooltip": "Resizes the frontmost window to the last two thirds (Raycast Window Management).",
+			"PropertyInspectorPath": "ui/run-deeplink.html",
+			"Controllers": [
+				"Keypad"
+			],
+			"States": [
+				{
+					"Image": "imgs/actions/last-two-thirds/key",
+					"TitleAlignment": "middle"
+				}
+			]
+		},
+		{
+			"Name": "Top Left Quarter",
+			"UUID": "io.github.kawajiri34.raycast-launcher.top-left-quarter",
+			"Icon": "imgs/actions/top-left-quarter/icon",
+			"Tooltip": "Resizes the frontmost window to the top left quarter (Raycast Window Management).",
+			"PropertyInspectorPath": "ui/run-deeplink.html",
+			"Controllers": [
+				"Keypad"
+			],
+			"States": [
+				{
+					"Image": "imgs/actions/top-left-quarter/key",
+					"TitleAlignment": "middle"
+				}
+			]
+		},
+		{
+			"Name": "Top Right Quarter",
+			"UUID": "io.github.kawajiri34.raycast-launcher.top-right-quarter",
+			"Icon": "imgs/actions/top-right-quarter/icon",
+			"Tooltip": "Resizes the frontmost window to the top right quarter (Raycast Window Management).",
+			"PropertyInspectorPath": "ui/run-deeplink.html",
+			"Controllers": [
+				"Keypad"
+			],
+			"States": [
+				{
+					"Image": "imgs/actions/top-right-quarter/key",
+					"TitleAlignment": "middle"
+				}
+			]
+		},
+		{
+			"Name": "Bottom Left Quarter",
+			"UUID": "io.github.kawajiri34.raycast-launcher.bottom-left-quarter",
+			"Icon": "imgs/actions/bottom-left-quarter/icon",
+			"Tooltip": "Resizes the frontmost window to the bottom left quarter (Raycast Window Management).",
+			"PropertyInspectorPath": "ui/run-deeplink.html",
+			"Controllers": [
+				"Keypad"
+			],
+			"States": [
+				{
+					"Image": "imgs/actions/bottom-left-quarter/key",
+					"TitleAlignment": "middle"
+				}
+			]
+		},
+		{
+			"Name": "Bottom Right Quarter",
+			"UUID": "io.github.kawajiri34.raycast-launcher.bottom-right-quarter",
+			"Icon": "imgs/actions/bottom-right-quarter/icon",
+			"Tooltip": "Resizes the frontmost window to the bottom right quarter (Raycast Window Management).",
+			"PropertyInspectorPath": "ui/run-deeplink.html",
+			"Controllers": [
+				"Keypad"
+			],
+			"States": [
+				{
+					"Image": "imgs/actions/bottom-right-quarter/key",
+					"TitleAlignment": "middle"
+				}
+			]
+		},
+		{
 			"Name": "Maximize",
 			"UUID": "io.github.kawajiri34.raycast-launcher.maximize",
 			"Icon": "imgs/actions/maximize/icon",
@@ -100,6 +244,70 @@
 			]
 		},
 		{
+			"Name": "Almost Maximize",
+			"UUID": "io.github.kawajiri34.raycast-launcher.almost-maximize",
+			"Icon": "imgs/actions/almost-maximize/icon",
+			"Tooltip": "Resizes the frontmost window to almost fill the screen (Raycast Window Management).",
+			"PropertyInspectorPath": "ui/run-deeplink.html",
+			"Controllers": [
+				"Keypad"
+			],
+			"States": [
+				{
+					"Image": "imgs/actions/almost-maximize/key",
+					"TitleAlignment": "middle"
+				}
+			]
+		},
+		{
+			"Name": "Maximize Height",
+			"UUID": "io.github.kawajiri34.raycast-launcher.maximize-height",
+			"Icon": "imgs/actions/maximize-height/icon",
+			"Tooltip": "Maximizes the height of the frontmost window (Raycast Window Management).",
+			"PropertyInspectorPath": "ui/run-deeplink.html",
+			"Controllers": [
+				"Keypad"
+			],
+			"States": [
+				{
+					"Image": "imgs/actions/maximize-height/key",
+					"TitleAlignment": "middle"
+				}
+			]
+		},
+		{
+			"Name": "Maximize Width",
+			"UUID": "io.github.kawajiri34.raycast-launcher.maximize-width",
+			"Icon": "imgs/actions/maximize-width/icon",
+			"Tooltip": "Maximizes the width of the frontmost window (Raycast Window Management).",
+			"PropertyInspectorPath": "ui/run-deeplink.html",
+			"Controllers": [
+				"Keypad"
+			],
+			"States": [
+				{
+					"Image": "imgs/actions/maximize-width/key",
+					"TitleAlignment": "middle"
+				}
+			]
+		},
+		{
+			"Name": "Reasonable Size",
+			"UUID": "io.github.kawajiri34.raycast-launcher.reasonable-size",
+			"Icon": "imgs/actions/reasonable-size/icon",
+			"Tooltip": "Resizes the frontmost window to a reasonable size (Raycast Window Management).",
+			"PropertyInspectorPath": "ui/run-deeplink.html",
+			"Controllers": [
+				"Keypad"
+			],
+			"States": [
+				{
+					"Image": "imgs/actions/reasonable-size/key",
+					"TitleAlignment": "middle"
+				}
+			]
+		},
+		{
 			"Name": "Center",
 			"UUID": "io.github.kawajiri34.raycast-launcher.center",
 			"Icon": "imgs/actions/center/icon",
@@ -111,6 +319,118 @@
 			"States": [
 				{
 					"Image": "imgs/actions/center/key",
+					"TitleAlignment": "middle"
+				}
+			]
+		},
+		{
+			"Name": "Move Up",
+			"UUID": "io.github.kawajiri34.raycast-launcher.move-up",
+			"Icon": "imgs/actions/move-up/icon",
+			"Tooltip": "Moves the frontmost window up (Raycast Window Management).",
+			"PropertyInspectorPath": "ui/run-deeplink.html",
+			"Controllers": [
+				"Keypad"
+			],
+			"States": [
+				{
+					"Image": "imgs/actions/move-up/key",
+					"TitleAlignment": "middle"
+				}
+			]
+		},
+		{
+			"Name": "Move Down",
+			"UUID": "io.github.kawajiri34.raycast-launcher.move-down",
+			"Icon": "imgs/actions/move-down/icon",
+			"Tooltip": "Moves the frontmost window down (Raycast Window Management).",
+			"PropertyInspectorPath": "ui/run-deeplink.html",
+			"Controllers": [
+				"Keypad"
+			],
+			"States": [
+				{
+					"Image": "imgs/actions/move-down/key",
+					"TitleAlignment": "middle"
+				}
+			]
+		},
+		{
+			"Name": "Move Left",
+			"UUID": "io.github.kawajiri34.raycast-launcher.move-left",
+			"Icon": "imgs/actions/move-left/icon",
+			"Tooltip": "Moves the frontmost window left (Raycast Window Management).",
+			"PropertyInspectorPath": "ui/run-deeplink.html",
+			"Controllers": [
+				"Keypad"
+			],
+			"States": [
+				{
+					"Image": "imgs/actions/move-left/key",
+					"TitleAlignment": "middle"
+				}
+			]
+		},
+		{
+			"Name": "Move Right",
+			"UUID": "io.github.kawajiri34.raycast-launcher.move-right",
+			"Icon": "imgs/actions/move-right/icon",
+			"Tooltip": "Moves the frontmost window right (Raycast Window Management).",
+			"PropertyInspectorPath": "ui/run-deeplink.html",
+			"Controllers": [
+				"Keypad"
+			],
+			"States": [
+				{
+					"Image": "imgs/actions/move-right/key",
+					"TitleAlignment": "middle"
+				}
+			]
+		},
+		{
+			"Name": "Previous Display",
+			"UUID": "io.github.kawajiri34.raycast-launcher.previous-display",
+			"Icon": "imgs/actions/previous-display/icon",
+			"Tooltip": "Moves the frontmost window to the previous display (Raycast Window Management).",
+			"PropertyInspectorPath": "ui/run-deeplink.html",
+			"Controllers": [
+				"Keypad"
+			],
+			"States": [
+				{
+					"Image": "imgs/actions/previous-display/key",
+					"TitleAlignment": "middle"
+				}
+			]
+		},
+		{
+			"Name": "Next Display",
+			"UUID": "io.github.kawajiri34.raycast-launcher.next-display",
+			"Icon": "imgs/actions/next-display/icon",
+			"Tooltip": "Moves the frontmost window to the next display (Raycast Window Management).",
+			"PropertyInspectorPath": "ui/run-deeplink.html",
+			"Controllers": [
+				"Keypad"
+			],
+			"States": [
+				{
+					"Image": "imgs/actions/next-display/key",
+					"TitleAlignment": "middle"
+				}
+			]
+		},
+		{
+			"Name": "Toggle Fullscreen",
+			"UUID": "io.github.kawajiri34.raycast-launcher.toggle-fullscreen",
+			"Icon": "imgs/actions/toggle-fullscreen/icon",
+			"Tooltip": "Toggles fullscreen for the frontmost window (Raycast Window Management).",
+			"PropertyInspectorPath": "ui/run-deeplink.html",
+			"Controllers": [
+				"Keypad"
+			],
+			"States": [
+				{
+					"Image": "imgs/actions/toggle-fullscreen/key",
 					"TitleAlignment": "middle"
 				}
 			]

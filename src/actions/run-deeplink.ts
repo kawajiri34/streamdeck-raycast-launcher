@@ -66,83 +66,68 @@ const windowManagement = (command: string): Preset => ({
 @action({ UUID: "io.github.kawajiri34.raycast-launcher.run" })
 export class RunDeeplink extends DeeplinkActionBase {}
 
-@action({ UUID: "io.github.kawajiri34.raycast-launcher.left-half" })
-export class LeftHalf extends DeeplinkActionBase {
-	constructor() {
-		super(windowManagement("left-half"));
+/**
+ * Creates a preset action instance registered under the given manifest UUID.
+ */
+function presetAction(uuid: string, preset: Preset): DeeplinkActionBase {
+	@action({ UUID: uuid })
+	class PresetAction extends DeeplinkActionBase {
+		constructor() {
+			super(preset);
+		}
 	}
+	return new PresetAction();
 }
 
-@action({ UUID: "io.github.kawajiri34.raycast-launcher.right-half" })
-export class RightHalf extends DeeplinkActionBase {
-	constructor() {
-		super(windowManagement("right-half"));
-	}
-}
+/**
+ * Raycast Window Management commands exposed as preset actions. The command
+ * name doubles as the deeplink slug and the manifest UUID suffix. Deeplink
+ * slugs are the kebab-cased command names; Raycast silently ignores unknown
+ * slugs, so new entries need a spot check on a real device.
+ */
+const WINDOW_MANAGEMENT_COMMANDS = [
+	"left-half",
+	"right-half",
+	"top-half",
+	"bottom-half",
+	"first-third",
+	"center-third",
+	"last-third",
+	"first-two-thirds",
+	"last-two-thirds",
+	"top-left-quarter",
+	"top-right-quarter",
+	"bottom-left-quarter",
+	"bottom-right-quarter",
+	"maximize",
+	"almost-maximize",
+	"maximize-height",
+	"maximize-width",
+	"reasonable-size",
+	"center",
+	"move-up",
+	"move-down",
+	"move-left",
+	"move-right",
+	"previous-display",
+	"next-display",
+	"toggle-fullscreen",
+	"restore",
+] as const;
 
-@action({ UUID: "io.github.kawajiri34.raycast-launcher.top-half" })
-export class TopHalf extends DeeplinkActionBase {
-	constructor() {
-		super(windowManagement("top-half"));
-	}
-}
-
-@action({ UUID: "io.github.kawajiri34.raycast-launcher.bottom-half" })
-export class BottomHalf extends DeeplinkActionBase {
-	constructor() {
-		super(windowManagement("bottom-half"));
-	}
-}
-
-@action({ UUID: "io.github.kawajiri34.raycast-launcher.maximize" })
-export class Maximize extends DeeplinkActionBase {
-	constructor() {
-		super(windowManagement("maximize"));
-	}
-}
-
-@action({ UUID: "io.github.kawajiri34.raycast-launcher.center" })
-export class Center extends DeeplinkActionBase {
-	constructor() {
-		super(windowManagement("center"));
-	}
-}
-
-@action({ UUID: "io.github.kawajiri34.raycast-launcher.restore" })
-export class Restore extends DeeplinkActionBase {
-	constructor() {
-		super(windowManagement("restore"));
-	}
-}
-
-@action({ UUID: "io.github.kawajiri34.raycast-launcher.clipboard-history" })
-export class ClipboardHistory extends DeeplinkActionBase {
-	constructor() {
-		super({
-			deeplink: "raycast://extensions/raycast/clipboard-history/clipboard-history",
-			launchType: "userInitiated",
-		});
-	}
-}
-
-@action({ UUID: "io.github.kawajiri34.raycast-launcher.confetti" })
-export class Confetti extends DeeplinkActionBase {
-	constructor() {
-		super({ deeplink: "raycast://confetti", launchType: "userInitiated" });
-	}
-}
-
-export const allActions = [
+export const allActions: DeeplinkActionBase[] = [
 	new RunDeeplink(),
-	new LeftHalf(),
-	new RightHalf(),
-	new TopHalf(),
-	new BottomHalf(),
-	new Maximize(),
-	new Center(),
-	new Restore(),
-	new ClipboardHistory(),
-	new Confetti(),
+	...WINDOW_MANAGEMENT_COMMANDS.map((command) =>
+		presetAction(`io.github.kawajiri34.raycast-launcher.${command}`, windowManagement(command)),
+	),
+	presetAction("io.github.kawajiri34.raycast-launcher.clipboard-history", {
+		deeplink: "raycast://extensions/raycast/clipboard-history/clipboard-history",
+		launchType: "userInitiated",
+	}),
+	presetAction("io.github.kawajiri34.raycast-launcher.confetti", {
+		deeplink: "raycast://confetti",
+		launchType: "userInitiated",
+	}),
 ];
 
 /**

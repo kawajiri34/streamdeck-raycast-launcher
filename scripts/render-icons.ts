@@ -24,6 +24,14 @@ const stroke = (c: string, w = 1.5) =>
 
 const frame = (c: Colors) => `<rect x="3" y="4.5" width="14" height="11" rx="2" ${stroke(c.line)}/>`;
 
+/** A filled region inside the frame (inner area: x 4.75-15.25, y 6.25-13.75). */
+const region = (c: Colors, x: number, y: number, w: number, h: number) =>
+	`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="0.75" fill="${c.accent}"/>`;
+
+/** An accent arrow inside the frame, for the move commands. */
+const arrow = (c: Colors, line: string, head: string) =>
+	`<path d="${line}" ${stroke(c.accent, 1.6)}/><path d="${head}" ${stroke(c.accent, 1.6)}/>`;
+
 // Each glyph is drawn in a 20x20 viewBox.
 const glyphs: Record<string, (c: Colors) => string> = {
 	run: (c) => `
@@ -38,8 +46,46 @@ const glyphs: Record<string, (c: Colors) => string> = {
 		<rect x="4.75" y="6.25" width="10.5" height="3.75" rx="0.75" fill="${c.accent}"/>`,
 	"bottom-half": (c) => `${frame(c)}
 		<rect x="4.75" y="10" width="10.5" height="3.75" rx="0.75" fill="${c.accent}"/>`,
+	"first-third": (c) => `${frame(c)}${region(c, 4.75, 6.25, 3.5, 7.5)}`,
+	"center-third": (c) => `${frame(c)}${region(c, 8.25, 6.25, 3.5, 7.5)}`,
+	"last-third": (c) => `${frame(c)}${region(c, 11.75, 6.25, 3.5, 7.5)}`,
+	"first-two-thirds": (c) => `${frame(c)}${region(c, 4.75, 6.25, 7, 7.5)}`,
+	"last-two-thirds": (c) => `${frame(c)}${region(c, 8.25, 6.25, 7, 7.5)}`,
+	"top-left-quarter": (c) => `${frame(c)}${region(c, 4.75, 6.25, 5.25, 3.75)}`,
+	"top-right-quarter": (c) => `${frame(c)}${region(c, 10, 6.25, 5.25, 3.75)}`,
+	"bottom-left-quarter": (c) => `${frame(c)}${region(c, 4.75, 10, 5.25, 3.75)}`,
+	"bottom-right-quarter": (c) => `${frame(c)}${region(c, 10, 10, 5.25, 3.75)}`,
 	maximize: (c) => `${frame(c)}
 		<rect x="4.75" y="6.25" width="10.5" height="7.5" rx="1" fill="${c.accent}"/>`,
+	"almost-maximize": (c) => `${frame(c)}${region(c, 5.6, 7.1, 8.8, 5.8)}`,
+	"maximize-height": (c) => `${frame(c)}
+		<path d="M10 6.9 V13.1" ${stroke(c.accent, 1.6)}/>
+		<path d="M8.1 8.8 L10 6.9 L11.9 8.8" ${stroke(c.accent, 1.6)}/>
+		<path d="M8.1 11.2 L10 13.1 L11.9 11.2" ${stroke(c.accent, 1.6)}/>`,
+	"maximize-width": (c) => `${frame(c)}
+		<path d="M6.9 10 H13.1" ${stroke(c.accent, 1.6)}/>
+		<path d="M8.8 8.1 L6.9 10 L8.8 11.9" ${stroke(c.accent, 1.6)}/>
+		<path d="M11.2 8.1 L13.1 10 L11.2 11.9" ${stroke(c.accent, 1.6)}/>`,
+	"reasonable-size": (c) => `${frame(c)}${region(c, 6.4, 7.5, 7.2, 5)}`,
+	"move-up": (c) => `${frame(c)}${arrow(c, "M10 13.2 V7.2", "M7.8 9.4 L10 7.2 L12.2 9.4")}`,
+	"move-down": (c) => `${frame(c)}${arrow(c, "M10 6.8 V12.8", "M7.8 10.6 L10 12.8 L12.2 10.6")}`,
+	"move-left": (c) => `${frame(c)}${arrow(c, "M13.2 10 H7.2", "M9.4 7.8 L7.2 10 L9.4 12.2")}`,
+	"move-right": (c) => `${frame(c)}${arrow(c, "M6.8 10 H12.8", "M10.6 7.8 L12.8 10 L10.6 12.2")}`,
+	"previous-display": (c) => `
+		<rect x="2.5" y="6.4" width="6" height="7.2" rx="1.2" fill="${c.accent}"/>
+		<rect x="11.5" y="6.4" width="6" height="7.2" rx="1.2" ${stroke(c.line)}/>
+		<path d="M11 10 H9.4" ${stroke(c.line, 1.4)}/>
+		<path d="M10.2 9.2 L9.4 10 L10.2 10.8" ${stroke(c.line, 1.4)}/>`,
+	"next-display": (c) => `
+		<rect x="2.5" y="6.4" width="6" height="7.2" rx="1.2" ${stroke(c.line)}/>
+		<rect x="11.5" y="6.4" width="6" height="7.2" rx="1.2" fill="${c.accent}"/>
+		<path d="M9 10 H10.6" ${stroke(c.line, 1.4)}/>
+		<path d="M9.8 9.2 L10.6 10 L9.8 10.8" ${stroke(c.line, 1.4)}/>`,
+	"toggle-fullscreen": (c) => `
+		<path d="M12 4.5 H15.5 V8" ${stroke(c.line, 1.6)}/>
+		<path d="M15.1 4.9 L11.6 8.4" ${stroke(c.accent, 1.6)}/>
+		<path d="M8 15.5 H4.5 V12" ${stroke(c.line, 1.6)}/>
+		<path d="M4.9 15.1 L8.4 11.6" ${stroke(c.accent, 1.6)}/>`,
 	center: (c) => `${frame(c)}
 		<rect x="7.25" y="8.25" width="5.5" height="3.5" rx="0.75" fill="${c.accent}"/>`,
 	restore: (c) => `
