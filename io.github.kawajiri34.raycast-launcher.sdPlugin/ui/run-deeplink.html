@@ -4,26 +4,124 @@
 		<title>Run Raycast Command Settings</title>
 		<meta charset="utf-8" />
 		<script src="libs/sdpi-components.js"></script>
+		<style>
+			.hint {
+				color: #969696;
+				font-size: 11px;
+				margin: 2px 0 8px 94px;
+			}
+			.error {
+				color: #ff6464;
+				font-size: 11px;
+				margin: 2px 0 8px 94px;
+			}
+			select#template {
+				width: 100%;
+			}
+		</style>
 	</head>
 
 	<body>
+		<sdpi-item label="Template">
+			<select id="template">
+				<option value="">Insert a template…</option>
+				<optgroup label="Window Management (background)">
+					<option data-launchtype="background" value="raycast://extensions/raycast/window-management/left-half">Left Half</option>
+					<option data-launchtype="background" value="raycast://extensions/raycast/window-management/right-half">Right Half</option>
+					<option data-launchtype="background" value="raycast://extensions/raycast/window-management/top-half">Top Half</option>
+					<option data-launchtype="background" value="raycast://extensions/raycast/window-management/bottom-half">Bottom Half</option>
+					<option data-launchtype="background" value="raycast://extensions/raycast/window-management/maximize">Maximize</option>
+					<option data-launchtype="background" value="raycast://extensions/raycast/window-management/center">Center</option>
+					<option data-launchtype="background" value="raycast://extensions/raycast/window-management/restore">Restore</option>
+				</optgroup>
+				<optgroup label="Clipboard">
+					<option data-launchtype="userInitiated" value="raycast://extensions/raycast/clipboard-history/clipboard-history">Clipboard History</option>
+				</optgroup>
+				<optgroup label="Fun">
+					<option data-launchtype="userInitiated" value="raycast://confetti">Confetti</option>
+				</optgroup>
+			</select>
+		</sdpi-item>
+		<div class="hint">Templates fill the fields below; the deeplink stays editable.</div>
+
 		<sdpi-item label="Deeplink">
 			<sdpi-textfield
 				setting="deeplink"
 				placeholder="raycast://extensions/raycast/window-management/left-half"
 			></sdpi-textfield>
 		</sdpi-item>
+		<div class="error" id="deeplink-error" hidden>The deeplink must start with raycast://</div>
+		<div class="hint">In Raycast, highlight a command, press ⌘K, choose “Copy Deeplink”, then paste it above.</div>
+
 		<sdpi-item label="Launch Type">
 			<sdpi-select setting="launchType" default="userInitiated">
 				<option value="userInitiated">User initiated (default)</option>
 				<option value="background">Background (keeps focus)</option>
 			</sdpi-select>
 		</sdpi-item>
+
 		<sdpi-item label="Arguments (JSON)">
-			<sdpi-textarea setting="arguments" placeholder='{"name": "value"}'></sdpi-textarea>
+			<sdpi-textarea setting="arguments"></sdpi-textarea>
 		</sdpi-item>
+		<div class="error" id="arguments-error" hidden>Arguments must be a JSON object, e.g. {"name": "value"}</div>
+
 		<sdpi-item label="Fallback Text">
 			<sdpi-textfield setting="fallbackText"></sdpi-textfield>
 		</sdpi-item>
+
+		<script>
+			const $ = (selector) => document.querySelector(selector);
+
+			// Writes through the component's own input element so that the
+			// component both persists the value and keeps its internal state.
+			function setComponentValue(host, value) {
+				const input = host.shadowRoot?.querySelector("input, textarea, select");
+				if (!input) {
+					return;
+				}
+				const setter = Object.getOwnPropertyDescriptor(Object.getPrototypeOf(input), "value")?.set;
+				if (setter) {
+					setter.call(input, value);
+				} else {
+					input.value = value;
+				}
+				input.dispatchEvent(new Event("input", { bubbles: true, composed: true }));
+				input.dispatchEvent(new Event("change", { bubbles: true, composed: true }));
+			}
+
+			$("#template").addEventListener("change", (ev) => {
+				const option = ev.target.selectedOptions[0];
+				if (!option?.value) {
+					return;
+				}
+				setComponentValue($('sdpi-textfield[setting="deeplink"]'), option.value);
+				setComponentValue($('sdpi-select[setting="launchType"]'), option.dataset.launchtype ?? "userInitiated");
+				ev.target.selectedIndex = 0;
+				validate();
+			});
+
+			function validate() {
+				const deeplink = ($('sdpi-textfield[setting="deeplink"]').value ?? "").trim();
+				$("#deeplink-error").hidden = deeplink === "" || deeplink.startsWith("raycast://");
+
+				const args = ($('sdpi-textarea[setting="arguments"]').value ?? "").trim();
+				let argsOk = true;
+				if (args !== "") {
+					try {
+						const parsed = JSON.parse(args);
+						argsOk = typeof parsed === "object" && parsed !== null && !Array.isArray(parsed);
+					} catch {
+						argsOk = false;
+					}
+				}
+				$("#arguments-error").hidden = argsOk;
+			}
+
+			document.addEventListener("input", validate);
+			document.addEventListener("change", validate);
+			// The components populate from settings asynchronously after load.
+			setTimeout(validate, 500);
+			setTimeout(validate, 1500);
+		</script>
 	</body>
 </html>
