@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 960">
+	<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+	<stop offset="0" stop-color="#5B5FE9"/>
+	<stop offset="1" stop-color="#8B4FE0"/>
+</linearGradient>
+		<radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+			<stop offset="0" stop-color="#5B5FE9" stop-opacity="0.25"/>
+			<stop offset="1" stop-color="#5B5FE9" stop-opacity="0"/>
+		</radialGradient>
+	</defs>
+	<rect width="1920" height="960" fill="#14151B"/>
+	
+	<text x="960" y="170" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="72" fill="#FFFFFF" font-weight="700" text-anchor="middle">Fine-grained window control</text>
+	<text x="960" y="240" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="38" fill="#9DA1B0" text-anchor="middle">Halves, thirds, quarters, displays — runs in the background, so your window keeps focus</text>
+	
+	<g transform="translate(220,380) scale(3.0555555555555554)">
+		<rect width="72" height="72" rx="12" fill="#262730"/>
+		<g transform="translate(16,16) scale(2)"><rect x="3" y="4.5" width="14" height="11" rx="2" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+		<rect x="4.75" y="6.25" width="5.25" height="7.5" rx="0.75" fill="#5EEAD4"/></g>
+	</g>
+	<text x="330" y="656" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="28" fill="#9DA1B0" text-anchor="middle">Left Half</text>
+	<g transform="translate(472,380) scale(3.0555555555555554)">
+		<rect width="72" height="72" rx="12" fill="#262730"/>
+		<g transform="translate(16,16) scale(2)"><rect x="3" y="4.5" width="14" height="11" rx="2" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><rect x="4.75" y="6.25" width="3.5" height="7.5" rx="0.75" fill="#5EEAD4"/></g>
+	</g>
+	<text x="582" y="656" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="28" fill="#9DA1B0" text-anchor="middle">First Third</text>
+	<g transform="translate(724,380) scale(3.0555555555555554)">
+		<rect width="72" height="72" rx="12" fill="#262730"/>
+		<g transform="translate(16,16) scale(2)"><rect x="3" y="4.5" width="14" height="11" rx="2" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><rect x="4.75" y="6.25" width="5.25" height="3.75" rx="0.75" fill="#5EEAD4"/></g>
+	</g>
+	<text x="834" y="656" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="28" fill="#9DA1B0" text-anchor="middle">Top Left Quarter</text>
+	<g transform="translate(976,380) scale(3.0555555555555554)">
+		<rect width="72" height="72" rx="12" fill="#262730"/>
+		<g transform="translate(16,16) scale(2)"><rect x="3" y="4.5" width="14" height="11" rx="2" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><rect x="5.6" y="7.1" width="8.8" height="5.8" rx="0.75" fill="#5EEAD4"/></g>
+	</g>
+	<text x="1086" y="656" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="28" fill="#9DA1B0" text-anchor="middle">Almost Maximize</text>
+	<g transform="translate(1228,380) scale(3.0555555555555554)">
+		<rect width="72" height="72" rx="12" fill="#262730"/>
+		<g transform="translate(16,16) scale(2)"><rect x="3" y="4.5" width="14" height="11" rx="2" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+		<path d="M6.9 10 H13.1" fill="none" stroke="#5EEAD4" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+		<path d="M8.8 8.1 L6.9 10 L8.8 11.9" fill="none" stroke="#5EEAD4" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+		<path d="M11.2 8.1 L13.1 10 L11.2 11.9" fill="none" stroke="#5EEAD4" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></g>
+	</g>
+	<text x="1338" y="656" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="28" fill="#9DA1B0" text-anchor="middle">Maximize Width</text>
+	<g transform="translate(1480,380) scale(3.0555555555555554)">
+		<rect width="72" height="72" rx="12" fill="#262730"/>
+		<g transform="translate(16,16) scale(2)">
+		<rect x="2.5" y="6.4" width="6" height="7.2" rx="1.2" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+		<rect x="11.5" y="6.4" width="6" height="7.2" rx="1.2" fill="#5EEAD4"/>
+		<path d="M9 10 H10.6" fill="none" stroke="#FFFFFF" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+		<path d="M9.8 9.2 L10.6 10 L9.8 10.8" fill="none" stroke="#FFFFFF" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></g>
+	</g>
+	<text x="1590" y="656" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="28" fill="#9DA1B0" text-anchor="middle">Next Display</text>
+</svg>

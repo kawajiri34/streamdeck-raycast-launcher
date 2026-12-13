@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 960">
+	<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+	<stop offset="0" stop-color="#5B5FE9"/>
+	<stop offset="1" stop-color="#8B4FE0"/>
+</linearGradient>
+		<radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+			<stop offset="0" stop-color="#5B5FE9" stop-opacity="0.25"/>
+			<stop offset="1" stop-color="#5B5FE9" stop-opacity="0"/>
+		</radialGradient>
+	</defs>
+	<rect width="1920" height="960" fill="#14151B"/>
+	
+	<text x="960" y="170" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="72" fill="#FFFFFF" font-weight="700" text-anchor="middle">Run any Raycast command</text>
+	
+	<rect x="140" y="280" width="520" height="400" rx="24" fill="#1E1F28"/>
+	<text x="188" y="408" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="88" fill="#5EEAD4" font-weight="700">1</text>
+	<text x="188" y="488" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="44" fill="#FFFFFF" font-weight="700">Copy a deeplink</text>
+	<text x="188" y="552" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="30" fill="#9DA1B0" >In Raycast: select a command,</text>
+	<text x="188" y="596" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="30" fill="#9DA1B0" >press ⌘K, choose “Copy Deeplink”</text>
+	<rect x="700" y="280" width="520" height="400" rx="24" fill="#1E1F28"/>
+	<text x="748" y="408" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="88" fill="#5EEAD4" font-weight="700">2</text>
+	<text x="748" y="488" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="44" fill="#FFFFFF" font-weight="700">Paste it on a key</text>
+	<text x="748" y="552" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="30" fill="#9DA1B0" >Use the “Run Raycast Command”</text>
+	<text x="748" y="596" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="30" fill="#9DA1B0" >action — or pick a template</text>
+	<rect x="1260" y="280" width="520" height="400" rx="24" fill="#1E1F28"/>
+	<text x="1308" y="408" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="88" fill="#5EEAD4" font-weight="700">3</text>
+	<text x="1308" y="488" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="44" fill="#FFFFFF" font-weight="700">Press</text>
+	<text x="1308" y="552" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="30" fill="#9DA1B0" >Set launch type, JSON arguments</text>
+	<text x="1308" y="596" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="30" fill="#9DA1B0" >and fallback text per key</text>
+	<rect x="340" y="776" width="1240" height="84" rx="42" fill="#1E1F28"/>
+	<text x="960" y="830" font-family="Menlo, Monaco, Courier New, monospace" font-size="32" fill="#5EEAD4" text-anchor="middle">raycast://extensions/raycast/window-management/left-half</text>
+</svg>
